@@ -1,0 +1,59 @@
+import React, { useContext } from 'react';
+import { SuKienContext } from '../context/SuKienContext';
+import { Plus, BookOpen, Trophy, Gamepad2, GraduationCap } from 'lucide-react';
+
+interface ThanhBenProps {
+  onAddClick: () => void;
+}
+
+export default function ThanhBen({ onAddClick }: ThanhBenProps) {
+  const context = useContext(SuKienContext);
+  if (!context) return null;
+  const { suKien } = context;
+
+  const categories = [
+    { id: 'hoc', label: 'Lịch học', icon: GraduationCap, color: 'text-blue-400' },
+    { id: 'thi', label: 'Lịch thi', icon: BookOpen, color: 'text-red-400' },
+    { id: 'thethao', label: 'Thể thao', icon: Trophy, color: 'text-green-400' },
+    { id: 'giaitri', label: 'Giải trí', icon: Gamepad2, color: 'text-yellow-400' },
+  ];
+
+  return (
+    <aside className="w-64 bg-[#1e1e2e] h-full border-r border-white/5 p-6 flex flex-col gap-8">
+      <button
+        onClick={onAddClick}
+        className="flex items-center justify-center gap-2 w-full py-3 bg-violet-600 hover:bg-violet-500 transition-colors rounded-xl font-semibold text-white shadow-lg shadow-violet-900/20"
+      >
+        <Plus className="w-5 h-5" />
+        Thêm sự kiện
+      </button>
+
+      <div className="flex flex-col gap-4">
+        <h3 className="text-xs font-bold uppercase tracking-widest text-gray-500">Danh mục</h3>
+        <div className="flex flex-col gap-2">
+          {categories.map((cat) => {
+            const count = suKien.filter(s => s.category === cat.id).length;
+            return (
+              <div key={cat.id} className="flex items-center justify-between group cursor-pointer p-2 rounded-lg hover:bg-white/5 transition-colors">
+                <div className="flex items-center gap-3">
+                  <cat.icon className={`w-4 h-4 ${cat.color}`} />
+                  <span className="text-sm text-gray-300 group-hover:text-white">{cat.label}</span>
+                </div>
+                <span className="text-xs text-gray-500 bg-white/5 px-2 py-0.5 rounded-full">{count}</span>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+
+      <div className="mt-auto">
+        <div className="p-4 bg-violet-900/20 rounded-2xl border border-violet-500/20">
+          <p className="text-xs text-violet-300 font-medium mb-1">Mẹo nhỏ</p>
+          <p className="text-[11px] text-gray-400 leading-relaxed">
+            Nhấn vào một ngày trên lịch để thêm nhanh sự kiện mới!
+          </p>
+        </div>
+      </div>
+    </aside>
+  );
+}

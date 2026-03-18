@@ -1,0 +1,5 @@
+{
+  "name": "Personal Calendar Manager",
+  "description": "A feature-rich personal calendar application with day, week, and month views, event categorization, and persistent storage.",
+  "requestFramePermissions": []
+}

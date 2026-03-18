@@ -1,0 +1,70 @@
+import React, { useContext } from "react";
+import FullCalendar from "@fullcalendar/react";
+import dayGridPlugin from "@fullcalendar/daygrid";
+import timeGridPlugin from "@fullcalendar/timegrid";
+import interactionPlugin from "@fullcalendar/interaction";
+import { SuKienContext } from "../context/SuKienContext";
+import { EventClickArg } from "@fullcalendar/core";
+
+interface LichProps {
+  onDateSelect: (date: string) => void;
+}
+
+export default function Lich({ onDateSelect }: LichProps) {
+  const context = useContext(SuKienContext);
+  if (!context) return null;
+  const { suKien, xoaSuKien } = context;
+
+  // Map our events to FullCalendar format
+  const events = suKien.map(sk => ({
+    id: sk.id,
+    title: sk.title,
+    start: sk.start,
+    end: sk.end,
+    extendedProps: {
+      category: sk.category,
+      description: sk.description
+    },
+    // Color coding based on category
+    backgroundColor: 
+      sk.category === 'hoc' ? '#3b82f6' : 
+      sk.category === 'thi' ? '#ef4444' : 
+      sk.category === 'thethao' ? '#22c55e' : 
+      '#eab308',
+    borderColor: 'transparent'
+  }));
+
+  const handleEventClick = (clickInfo: EventClickArg) => {
+    if (confirm(`Bạn có muốn xóa sự kiện "${clickInfo.event.title}" không?`)) {
+      xoaSuKien(clickInfo.event.id);
+    }
+  };
+
+  const handleDateSelect = (selectInfo: any) => {
+    onDateSelect(selectInfo.startStr);
+  };
+
+  return (
+    <div className="flex-1 bg-[#1e1e2e] p-6 rounded-2xl border border-white/5 shadow-xl overflow-hidden">
+      <FullCalendar
+        plugins={[dayGridPlugin, timeGridPlugin, interactionPlugin]}
+        initialView="dayGridMonth"
+        headerToolbar={{
+          left: "prev,next today",
+          center: "title",
+          right: "dayGridMonth,timeGridWeek,timeGridDay"
+        }}
+        events={events}
+        selectable={true}
+        editable={true}
+        selectMirror={true}
+        dayMaxEvents={true}
+        weekends={true}
+        select={handleDateSelect}
+        eventClick={handleEventClick}
+        height="100%"
+        themeSystem="standard"
+      />
+    </div>
+  );
+}

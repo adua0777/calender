@@ -1,0 +1,38 @@
+import React, { useState } from "react";
+import Lich from "./components/Lich";
+import ThanhBen from "./components/ThanhBen";
+import TieuDe from "./components/TieuDe";
+import ModalSuKien from "./components/ModalSuKien";
+import { SuKienProvider } from "./context/SuKienContext";
+
+export default function App() {
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [selectedDate, setSelectedDate] = useState<string | undefined>(undefined);
+
+  const handleOpenModal = (date?: string) => {
+    setSelectedDate(date);
+    setIsModalOpen(true);
+  };
+
+  return (
+    <SuKienProvider>
+      <div className="flex flex-col h-screen bg-[#0f0f14] text-white font-sans overflow-hidden">
+        <TieuDe />
+        
+        <div className="flex flex-1 overflow-hidden p-6 gap-6">
+          <ThanhBen onAddClick={() => handleOpenModal()} />
+          
+          <main className="flex-1 flex flex-col min-w-0">
+            <Lich onDateSelect={(date) => handleOpenModal(date)} />
+          </main>
+        </div>
+
+        <ModalSuKien 
+          isOpen={isModalOpen} 
+          onClose={() => setIsModalOpen(false)} 
+          initialDate={selectedDate}
+        />
+      </div>
+    </SuKienProvider>
+  );
+}
